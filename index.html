@@ -1,0 +1,782 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CEDORA FINANCE | Digital Banking</title>
+
+<style>
+:root {
+    --navy: #101d35;
+    --gold: #d6ad55;
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --text: #18263d;
+    --muted: #64748b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: .3s;
+}
+
+body.dark {
+    --bg: #101827;
+    --card: #1d293b;
+    --text: #f1f5f9;
+    --muted: #aab8ca;
+}
+
+header {
+    background: var(--navy);
+    color: white;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--gold);
+    letter-spacing: 1px;
+}
+
+.logo span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: white;
+    margin-top: 4px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+button {
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    background: var(--gold);
+    color: #101d35;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    opacity: .9;
+}
+
+.secondary {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+}
+
+.hero {
+    background: linear-gradient(120deg, #101d35, #243d60);
+    color: white;
+    text-align: center;
+    padding: 95px 20px;
+}
+
+.hero h1 {
+    font-size: clamp(34px, 5vw, 55px);
+    margin-bottom: 20px;
+    color: var(--gold);
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+    color: #e2e8f0;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.section-title {
+    margin-bottom: 25px;
+    font-size: 27px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px #0000000d;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.stat {
+    font-size: 29px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.gold-card {
+    background: linear-gradient(120deg, #172b49, #314d70);
+    color: white;
+}
+
+.gold-card p {
+    color: #e2e8f0;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin: 9px 0 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+    background: var(--card);
+    color: var(--text);
+}
+
+label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.notice {
+    background: #fff1cf;
+    color: #765313;
+    padding: 14px;
+    border-radius: 7px;
+    margin-bottom: 22px;
+}
+
+.dark .notice {
+    background: #493b1d;
+    color: #ffe5a3;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--text);
+}
+
+th, td {
+    padding: 13px 8px;
+    text-align: left;
+    border-bottom: 1px solid #94a3b833;
+}
+
+th {
+    color: var(--muted);
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.modal-box {
+    background: var(--card);
+    color: var(--text);
+    width: 100%;
+    max-width: 430px;
+    padding: 28px;
+    border-radius: 12px;
+    max-height: 90vh;
+    overflow: auto;
+}
+
+.modal-box h2 {
+    margin-bottom: 20px;
+}
+
+.close {
+    float: right;
+    background: #64748b;
+    color: white;
+}
+
+.result {
+    margin-top: 18px;
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.support-message {
+    background: var(--bg);
+    padding: 14px;
+    border-radius: 8px;
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+footer {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    margin-top: 35px;
+}
+
+footer strong {
+    color: var(--gold);
+}
+
+@media(max-width: 650px) {
+    header {
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 65px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        CEDORA FINANCE
+        <span>DIGITAL FINANCIAL SERVICES</span>
+    </div>
+
+    <nav>
+        <a href="#" onclick="showPage('home')">Home</a>
+        <a href="#" onclick="showPage('services')">Services</a>
+        <a href="#" onclick="showPage('emi')">EMI Calculator</a>
+        <a href="#" onclick="showPage('support')">Support</a>
+    </nav>
+
+    <div>
+        <button class="secondary" onclick="toggleDark()">◐ Theme</button>
+        <button onclick="openLogin()" id="loginBtn">Login</button>
+        <button onclick="logout()" id="logoutBtn" class="hidden">Logout</button>
+    </div>
+</header>
+
+<!-- HOME -->
+<div id="home" class="page active">
+    <section class="hero">
+        <h1>Banking Beyond Boundaries.</h1>
+        <p>Your Financial Journey Starts Here.<br>Simple, Smart and Convenient Digital Finance.</p>
+        <button onclick="openAccount()">Open Account</button>
+        <button class="secondary" onclick="openLogin()">Login</button>
+    </section>
+
+    <main class="container">
+        <h2 class="section-title">Why Choose Cedora?</h2>
+
+        <div class="grid">
+            <div class="card">
+                <h3>🔒 Security First</h3>
+                <p>Explore responsible digital finance and security awareness.</p>
+            </div>
+
+            <div class="card">
+                <h3>⚡ Simple Experience</h3>
+                <p>Access your demo financial dashboard with ease.</p>
+            </div>
+
+            <div class="card">
+                <h3>💎 Smart Finance</h3>
+                <p>Explore financial planning and loan calculation tools.</p>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- SERVICES -->
+<div id="services" class="page">
+    <main class="container">
+        <h2 class="section-title">Our Services</h2>
+
+        <div class="grid">
+            <div class="card">
+                <h3>💰 Savings</h3>
+                <p>Explore savings account concepts and features.</p>
+            </div>
+
+            <div class="card">
+                <h3>💸 Money Transfer</h3>
+                <p>Try simulated transfers in your demo dashboard.</p>
+            </div>
+
+            <div class="card">
+                <h3>🏦 Personal Loans</h3>
+                <p>Explore loan information and EMI calculations.</p>
+            </div>
+
+            <div class="card">
+                <h3>📊 Transaction History</h3>
+                <p>View your demo transaction records.</p>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="page">
+    <main class="container">
+
+        <div class="notice">
+            Demo Mode: This is not a real bank account. No real money is involved.
+        </div>
+
+        <h2 class="section-title">
+            Welcome, <span id="userName">Customer</span>!
+        </h2>
+
+        <div class="grid">
+            <div class="card gold-card">
+                <p>Demo Account Balance</p>
+                <div class="stat" id="balance">₹50,000</div>
+            </div>
+
+            <div class="card">
+                <p>Demo Account Number</p>
+                <div class="stat">XXXX1234</div>
+            </div>
+
+            <div class="card">
+                <p>Account Type</p>
+                <div class="stat">Savings</div>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h3>💸 Demo Money Transfer</h3>
+
+                <label>Receiver Name</label>
+                <input id="receiver" placeholder="Enter receiver name">
+
+                <label>Amount (₹)</label>
+                <input id="transferAmount" type="number" min="1" placeholder="Enter amount">
+
+                <button onclick="transfer()">Transfer Demo Money</button>
+            </div>
+
+            <div class="card">
+                <h3>🔔 Notifications</h3>
+                <div id="notifications">
+                    <p>Welcome to Cedora Finance demo!</p>
+                </div>
+                <button class="secondary" onclick="clearNotifications()">Clear</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>📊 Transaction History</h3>
+            <div style="overflow-x:auto">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Details</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactions">
+                        <tr>
+                            <td>Opening Balance</td>
+                            <td>₹50,000</td>
+                            <td>Success</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- EMI -->
+<div id="emi" class="page">
+    <main class="container">
+        <h2 class="section-title">EMI Calculator</h2>
+
+        <div class="card">
+            <label>Loan Amount (₹)</label>
+            <input type="number" id="loanAmount" value="100000">
+
+            <label>Annual Interest Rate (%)</label>
+            <input type="number" id="interestRate" value="10">
+
+            <label>Loan Duration (Years)</label>
+            <input type="number" id="loanYears" value="2">
+
+            <button onclick="calculateEMI()">Calculate EMI</button>
+
+            <div class="result" id="emiResult">
+                Your EMI result will appear here.
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- SUPPORT -->
+<div id="support" class="page">
+    <main class="container">
+        <h2 class="section-title">Customer Support</h2>
+
+        <div class="card">
+            <h3>💬 Cedora Help Centre</h3>
+
+            <div class="support-message" id="chat">
+                Welcome to Cedora Finance demo support! How can we help?
+            </div>
+
+            <input id="supportInput" placeholder="Type your question">
+
+            <button onclick="sendSupport()">Send Message</button>
+        </div>
+
+        <div class="card">
+            <h3>Frequently Asked Questions</h3>
+            <p><b>Is Cedora Finance a real bank?</b><br>No. This is a learning demo.</p>
+            <br>
+            <p><b>Can I transfer real money?</b><br>No. Transfers are simulated.</p>
+        </div>
+    </main>
+</div>
+
+<footer>
+    <p><strong>CEDORA FINANCE</strong></p>
+    <p style="margin-top:10px">Banking Beyond Boundaries.</p>
+    <p style="margin-top:12px">© 2026 Cedora Finance | Learning Demo Only</p>
+    <p style="margin-top:8px">Not a bank or licensed financial institution.</p>
+</footer>
+
+<!-- LOGIN -->
+<div class="modal" id="loginModal">
+    <div class="modal-box">
+        <button class="close" onclick="closeModals()">X</button>
+        <h2>Login to Cedora</h2>
+
+        <label>Email</label>
+        <input type="email" id="loginEmail" placeholder="Enter email">
+
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter password">
+
+        <button onclick="login()">Login</button>
+        <p style="margin-top:18px">New customer?</p>
+        <button class="secondary" onclick="openAccount()">Create Account</button>
+    </div>
+</div>
+
+<!-- CREATE ACCOUNT -->
+<div class="modal" id="accountModal">
+    <div class="modal-box">
+        <button class="close" onclick="closeModals()">X</button>
+        <h2>Create Demo Account</h2>
+
+        <label>Full Name</label>
+        <input id="newName" placeholder="Enter your name">
+
+        <label>Email</label>
+        <input type="email" id="newEmail" placeholder="Enter email">
+
+        <label>Mobile Number</label>
+        <input type="tel" id="newMobile" placeholder="Enter 10-digit number">
+
+        <label>Password</label>
+        <input type="password" id="newPassword" placeholder="Create demo password">
+
+        <button onclick="createAccount()">Create Demo Account</button>
+    </div>
+</div>
+
+<script>
+let balance = 50000;
+let transactions = [];
+let loggedIn = false;
+let customer = "Customer";
+
+function showPage(pageId) {
+    if (pageId === "dashboard" && !loggedIn) {
+        alert("Please login first.");
+        openLogin();
+        return;
+    }
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+    window.scrollTo(0, 0);
+}
+
+function openLogin() {
+    document.getElementById("loginModal").style.display = "flex";
+}
+
+function openAccount() {
+    closeModals();
+    document.getElementById("accountModal").style.display = "flex";
+}
+
+function closeModals() {
+    document.querySelectorAll(".modal").forEach(modal => {
+        modal.style.display = "none";
+    });
+}
+
+function login() {
+    let email = document.getElementById("loginEmail").value.trim();
+    let password = document.getElementById("loginPassword").value;
+
+    if (!email || !email.includes("@") || !password) {
+        alert("Enter a valid email and password.");
+        return;
+    }
+
+    customer = email.split("@")[0];
+    loggedIn = true;
+    finishLogin();
+}
+
+function createAccount() {
+    let name = document.getElementById("newName").value.trim();
+    let email = document.getElementById("newEmail").value.trim();
+    let mobile = document.getElementById("newMobile").value.trim();
+    let password = document.getElementById("newPassword").value;
+
+    if (!name || !email.includes("@") ||
+        !/^\d{10}$/.test(mobile) || password.length < 4) {
+        alert("Enter valid demo details. Password must have at least 4 characters.");
+        return;
+    }
+
+    customer = name;
+    loggedIn = true;
+    alert("Demo account created successfully!");
+    finishLogin();
+}
+
+function finishLogin() {
+    closeModals();
+    document.getElementById("userName").textContent = customer;
+    document.getElementById("loginBtn").classList.add("hidden");
+    document.getElementById("logoutBtn").classList.remove("hidden");
+
+    addNotification("Welcome to Cedora Finance demo.");
+    showPage("dashboard");
+}
+
+function logout() {
+    loggedIn = false;
+    document.getElementById("loginBtn").classList.remove("hidden");
+    document.getElementById("logoutBtn").classList.add("hidden");
+    showPage("home");
+}
+
+function updateBalance() {
+    document.getElementById("balance").textContent =
+        "₹" + balance.toLocaleString("en-IN");
+}
+
+function transfer() {
+    if (!loggedIn) {
+        alert("Please login first.");
+        return;
+    }
+
+    let receiver = document.getElementById("receiver").value.trim();
+    let amount = Number(document.getElementById("transferAmount").value);
+
+    if (!receiver || !Number.isFinite(amount) || amount <= 0) {
+        alert("Enter a valid receiver and amount.");
+        return;
+    }
+
+    if (amount > balance) {
+        alert("Insufficient demo balance.");
+        return;
+    }
+
+    balance -= amount;
+    updateBalance();
+
+    transactions.unshift({
+        name: "Transfer to " + receiver,
+        amount: "-₹" + amount.toLocaleString("en-IN")
+    });
+
+    renderTransactions();
+    addNotification("Demo transfer of ₹" + amount + " completed.");
+
+    document.getElementById("receiver").value = "";
+    document.getElementById("transferAmount").value = "";
+
+    alert("Demo transfer successful!");
+}
+
+function renderTransactions() {
+    let table = document.getElementById("transactions");
+
+    table.innerHTML = `
+        <tr>
+            <td>Opening Balance</td>
+            <td>₹50,000</td>
+            <td>Success</td>
+        </tr>
+    `;
+
+    transactions.forEach(item => {
+        let row = document.createElement("tr");
+        let a = document.createElement("td");
+        let b = document.createElement("td");
+        let c = document.createElement("td");
+
+        a.textContent = item.name;
+        b.textContent = item.amount;
+        c.textContent = "Success";
+
+        row.append(a, b, c);
+        table.appendChild(row);
+    });
+}
+
+function calculateEMI() {
+    let principal = Number(document.getElementById("loanAmount").value);
+    let annualRate = Number(document.getElementById("interestRate").value);
+    let years = Number(document.getElementById("loanYears").value);
+
+    if (!Number.isFinite(principal) || !Number.isFinite(annualRate) ||
+        !Number.isFinite(years) || principal <= 0 ||
+        annualRate < 0 || years <= 0) {
+        alert("Enter valid loan details.");
+        return;
+    }
+
+    let months = years * 12;
+    let rate = annualRate / 12 / 100;
+
+    let emi = rate === 0
+        ? principal / months
+        : principal * rate * Math.pow(1 + rate, months) /
+          (Math.pow(1 + rate, months) - 1);
+
+    document.getElementById("emiResult").textContent =
+        "Monthly EMI: ₹" + emi.toLocaleString("en-IN", {
+            maximumFractionDigits: 2
+        });
+}
+
+function toggleDark() {
+    document.body.classList.toggle("dark");
+}
+
+function addNotification(message) {
+    let box = document.getElementById("notifications");
+    let p = document.createElement("p");
+
+    p.textContent = "🔔 " + message;
+    p.style.marginBottom = "10px";
+    box.prepend(p);
+}
+
+function clearNotifications() {
+    document.getElementById("notifications").innerHTML =
+        "<p>No new notifications.</p>";
+}
+
+function sendSupport() {
+    let input = document.getElementById("supportInput");
+    let message = input.value.trim();
+
+    if (!message) {
+        alert("Please type a message.");
+        return;
+    }
+
+    let chat = document.getElementById("chat");
+
+    let userMessage = document.createElement("p");
+    userMessage.textContent = "You: " + message;
+    userMessage.style.marginTop = "12px";
+    chat.appendChild(userMessage);
+
+    let reply = document.createElement("p");
+    reply.textContent =
+        "Cedora Demo Support: Thank you! This is an automated demo response.";
+    reply.style.marginTop = "10px";
+    chat.appendChild(reply);
+
+    input.value = "";
+}
+
+updateBalance();
+</script>
+
+</body>
+</html>
